@@ -1,5 +1,5 @@
 {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Amateur radio digital modes desktop application.",
     "homepage": "https://github.com/boybook/tx-5dr",
     "checkver": {
@@ -16,8 +16,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/boybook/tx-5dr/releases/download/v1.0.1/TX-5DR-v1.0.1-windows-x64.zip",
-            "hash": "849cf3f1b09489360a9a8c84710428bd38ba7c0a9b370c6aa54b6e9e7ac76fc9"
+            "url": "https://github.com/boybook/tx-5dr/releases/download/v1.0.2/TX-5DR-v1.0.2-windows-x64.zip",
+            "hash": "7ef1a4db6b01ef735cf26ada3c56476a4a80f8f97f15d6b783b1bd2d5a4291aa"
         }
     },
     "persist": "data",
@@ -29,9 +29,7 @@
             "tx-5dr.exe"
         ]
     ],
-    "notes": [
-        "Use the Scoop shortcut to direct Electron user data, browser cache and temporary files to persist."
-    ],
+    "notes": "Use the Scoop shortcut to direct Electron user data, browser cache and temporary files to persist.",
     "installer": {
         "script": [
             "@(",
