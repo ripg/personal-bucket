@@ -1,16 +1,16 @@
 {
-    "version": "1.7.0",
+    "version": "1.7.1",
     "description": "A cross-platform desktop client for PikPak cloud storage.",
     "homepage": "https://github.com/NihilDigit/piko",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/NihilDigit/piko/releases/download/v1.7.0/piko-windows-x64-1.7.0.7z",
-            "hash": "c71818c800e4e44fd47dc7bb1a9ecce86f986c2be04fea997b09fd3fc5729a68"
+            "url": "https://github.com/NihilDigit/piko/releases/download/v1.7.1/piko-windows-x64-1.7.1.7z",
+            "hash": "e5d9371e43ff5bfca1ed4e26db6acbe54cc781bd4da021b7bff8a0e220d5092c"
         },
         "arm64": {
-            "url": "https://github.com/NihilDigit/piko/releases/download/v1.7.0/piko-windows-arm64-1.7.0.7z",
-            "hash": "df213c0bb31b736c04fb483e2f4db132b04d334865c83cd500da7ac9a178bd67"
+            "url": "https://github.com/NihilDigit/piko/releases/download/v1.7.1/piko-windows-arm64-1.7.1.7z",
+            "hash": "00c40a98fb0f2f32e0f93f3ad9ebefe08b182f2613e43a2e74f73ddb9ac2a695"
         }
     },
     "extract_dir": "Piko",
