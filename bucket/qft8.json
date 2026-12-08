@@ -1,5 +1,5 @@
 {
-    "version": "3.42",
+    "version": "3.44",
     "description": "Amateur radio application for FT8 and other digital modes.",
     "homepage": "https://qft8.com/zh/",
     "license": "Freeware",
@@ -19,13 +19,13 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.42-windows-64bits.zip",
-            "hash": "5e569c7cd21c2080498b622027638b23e5fcf9fbcb6aa17e628656a6f0f7c9c5",
+            "url": "https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.44-windows-64bits.zip",
+            "hash": "38810cffc7d9e8d98ce6888184920a37dbd817fdd51f2d5b5de0cabdf3aec89d",
             "extract_dir": "qFT8"
         },
         "32bit": {
-            "url": "https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.42-windows-32bits.zip",
-            "hash": "ac39ab3459a73bef843748f5dcc32785cfed0c8e9876e7b4d3ae88e216389628",
+            "url": "https://github.com/lquesada/qFT8/releases/download/main/qFT8-v3.44-windows-32bits.zip",
+            "hash": "5dc2f300f485262e32f04c822b7b7d947a5ad96680508485ae61a174ee8e3363",
             "extract_dir": "qFT8"
         }
     },
