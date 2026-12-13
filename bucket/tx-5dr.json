@@ -32,6 +32,15 @@
     "notes": "Use the Scoop shortcut to direct Electron user data, browser cache and temporary files to persist.",
     "installer": {
         "script": [
+            "$exe = Join-Path $dir 'tx-5dr.exe'",
+            "if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) {",
+            "    $packageDir = Join-Path $dir 'TX-5DR'",
+            "    if (-not (Test-Path -LiteralPath (Join-Path $packageDir 'tx-5dr.exe') -PathType Leaf)) {",
+            "        throw 'TX-5DR executable is missing from the extracted archive.'",
+            "    }",
+            "    Get-ChildItem -LiteralPath $packageDir -Force | Move-Item -Destination $dir -ErrorAction Stop",
+            "    Remove-Item -LiteralPath $packageDir -ErrorAction Stop",
+            "}",
             "@(",
             "    '@echo off'",
             "    'setlocal DisableDelayedExpansion'",
