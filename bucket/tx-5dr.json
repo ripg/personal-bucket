@@ -1,5 +1,5 @@
 {
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "Amateur radio digital modes desktop application.",
     "homepage": "https://github.com/boybook/tx-5dr",
     "checkver": {
@@ -16,8 +16,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/boybook/tx-5dr/releases/download/v1.0.3/TX-5DR-v1.0.3-windows-x64.zip",
-            "hash": "37208c25cbddd15573152036c51125343495d0e386f16c0f10fb2f57c408c1a6"
+            "url": "https://github.com/boybook/tx-5dr/releases/download/v1.0.4/TX-5DR-v1.0.4-windows-x64.zip",
+            "hash": "e2f2f0bf3ae52dc9cdb049f9b715073144b17b50569165b488824005126f680f"
         }
     },
     "persist": "data",
