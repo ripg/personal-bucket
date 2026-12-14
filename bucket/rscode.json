@@ -24,7 +24,25 @@
             "    'set \"TMP=%TEMP%\"'",
             "    'if not exist \"%TEMP%\\.\" (mkdir \"%TEMP%\" || exit /b 1)'",
             "    '\"%~dp0rscode.exe\" --user-data-dir \"%RSCODE_DATA%\\user-data\" --extensions-dir \"%RSCODE_DATA%\\extensions\" --shared-data-dir \"%RSCODE_DATA%\\shared-data\" %*'",
-            ") | Set-Content -LiteralPath (Join-Path $dir 'launch.cmd') -Encoding Ascii -ErrorAction Stop"
+            ") | Set-Content -LiteralPath (Join-Path $dir 'launch.cmd') -Encoding Ascii -ErrorAction Stop",
+            "@(",
+            "    'Option Explicit'",
+            "    'Dim shell, fso, appDir, dataDir, tempDir, env, q'",
+            "    'Set shell = CreateObject(\"WScript.Shell\")'",
+            "    'Set fso = CreateObject(\"Scripting.FileSystemObject\")'",
+            "    'appDir = fso.GetParentFolderName(WScript.ScriptFullName)'",
+            "    'dataDir = fso.BuildPath(appDir, \"data\")'",
+            "    'tempDir = fso.BuildPath(dataDir, \"tmp\")'",
+            "    'If Not fso.FolderExists(tempDir) Then fso.CreateFolder tempDir'",
+            "    'Set env = shell.Environment(\"PROCESS\")'",
+            "    'env(\"TEMP\") = tempDir'",
+            "    'env(\"TMP\") = tempDir'",
+            "    'q = Chr(34)'",
+            "    'shell.Run q & fso.BuildPath(appDir, \"rscode.exe\") & q & _'",
+            "    '    \" --user-data-dir \" & q & fso.BuildPath(dataDir, \"user-data\") & q & _'",
+            "    '    \" --extensions-dir \" & q & fso.BuildPath(dataDir, \"extensions\") & q & _'",
+            "    '    \" --shared-data-dir \" & q & fso.BuildPath(dataDir, \"shared-data\") & q, 1, False'",
+            ") | Set-Content -LiteralPath (Join-Path $dir 'launch-gui.vbs') -Encoding Ascii -ErrorAction Stop"
         ]
     },
     "bin": [
@@ -35,7 +53,7 @@
     ],
     "shortcuts": [
         [
-            "launch.cmd",
+            "launch-gui.vbs",
             "RSCode",
             "",
             "rscode.exe"
