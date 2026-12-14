@@ -1,0 +1,58 @@
+{
+    "version": "1.150.0.1",
+    "description": "Visual Studio Code rebuilt in Rust.",
+    "homepage": "https://github.com/rokartur/rscode",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/rokartur/rscode/releases/download/v1.150.0.1/RSCode-1.150.0.1-win32-x64.zip",
+            "hash": "65751b93c62dbc05756a1832a4bdd0982c16a90f81ecc9724c42c5a37f8826cf"
+        },
+        "arm64": {
+            "url": "https://github.com/rokartur/rscode/releases/download/v1.150.0.1/RSCode-1.150.0.1-win32-arm64.zip",
+            "hash": "872d4840898d843eeea2283e515c7d2e466aa1e1ae4a549f72dbbf17306da3e2"
+        }
+    },
+    "persist": "data",
+    "installer": {
+        "script": [
+            "@(",
+            "    '@echo off'",
+            "    'setlocal DisableDelayedExpansion'",
+            "    'set \"RSCODE_DATA=%~dp0data\"'",
+            "    'set \"TEMP=%RSCODE_DATA%\\tmp\"'",
+            "    'set \"TMP=%TEMP%\"'",
+            "    'if not exist \"%TEMP%\\.\" (mkdir \"%TEMP%\" || exit /b 1)'",
+            "    '\"%~dp0rscode.exe\" --user-data-dir \"%RSCODE_DATA%\\user-data\" --extensions-dir \"%RSCODE_DATA%\\extensions\" --shared-data-dir \"%RSCODE_DATA%\\shared-data\" %*'",
+            ") | Set-Content -LiteralPath (Join-Path $dir 'launch.cmd') -Encoding Ascii -ErrorAction Stop"
+        ]
+    },
+    "bin": [
+        [
+            "launch.cmd",
+            "rscode"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "launch.cmd",
+            "RSCode",
+            "",
+            "rscode.exe"
+        ]
+    ],
+    "notes": "Use the rscode command or the Scoop shortcut to keep editor data and extensions under persist.",
+    "checkver": {
+        "github": "https://github.com/rokartur/rscode"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/rokartur/rscode/releases/download/v$version/RSCode-$version-win32-x64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/rokartur/rscode/releases/download/v$version/RSCode-$version-win32-arm64.zip"
+            }
+        }
+    }
+}
