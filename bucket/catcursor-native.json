@@ -1,0 +1,30 @@
+{
+    "version": "1.1.0",
+    "description": "A lightweight native Windows desktop pet and animated cat cursor.",
+    "homepage": "https://github.com/Nemo-TuTu/CatCursor-Native",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Nemo-TuTu/CatCursor-Native/releases/download/v1.1.0/CatCursor.exe",
+            "hash": "9a1029efa9b9ddac74f9118a4b48134fa28d0d4d751569e07d6b6664af837d50"
+        }
+    },
+    "pre_install": "if (-not (Test-Path -LiteralPath (Join-Path $dir 'preferences.txt'))) { New-Item -ItemType File -Path (Join-Path $dir 'preferences.txt') | Out-Null }",
+    "persist": "preferences.txt",
+    "shortcuts": [
+        [
+            "CatCursor.exe",
+            "CatCursor Native"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Nemo-TuTu/CatCursor-Native"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Nemo-TuTu/CatCursor-Native/releases/download/v$version/CatCursor.exe"
+            }
+        }
+    }
+}
