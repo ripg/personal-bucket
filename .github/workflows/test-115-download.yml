@@ -23,7 +23,7 @@ jobs:
           import tempfile
           import zipfile
           from pathlib import Path
-          from playwright.sync_api import sync_playwright
+          from playwright.sync_api import Error, sync_playwright
 
           with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright:
               browser = playwright.chromium.launch()
@@ -31,9 +31,18 @@ jobs:
               page.goto("https://shimily.lanzouu.com/itaDU4j4fegd", wait_until="domcontentloaded")
               link = page.frame_locator("iframe.n_downlink").locator("#tourl a")
               link.wait_for(timeout=30000)
-              link.evaluate("(link) => link.removeAttribute('target')")
-              with page.expect_download(timeout=90000) as pending:
-                  link.click()
+              target = link.evaluate("(link) => link.href")
+              download_page = page.context.new_page()
+              download_page.on("response", lambda response: print(
+                  response.status, response.headers.get("content-type", ""),
+                  flush=True
+              ) if response.request.is_navigation_request() else None)
+              with download_page.expect_download(timeout=60000) as pending:
+                  try:
+                      download_page.goto(target, wait_until="commit", timeout=30000)
+                  except Error as error:
+                      if "net::ERR_ABORTED" not in str(error) and "Download is starting" not in str(error):
+                          raise
               archive = Path(directory) / "portable.zip"
               pending.value.save_as(archive)
               with zipfile.ZipFile(archive) as bundle:
