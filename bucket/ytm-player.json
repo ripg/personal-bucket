@@ -1,0 +1,52 @@
+{
+    "version": "2.3.0",
+    "description": "YouTube Music terminal player with synchronized lyrics and libmpv playback",
+    "homepage": "https://github.com/peternaame-boop/ytm-player",
+    "license": "MIT",
+    "depends": "main/python",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/peternaame-boop/ytm-player/releases/download/v2.3.0/ytm_player-2.3.0-py3-none-any.whl",
+                "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip"
+            ],
+            "hash": [
+                "32c99e0b21fcc84754bf2d3817651b6186b63f599f7a38597810fc4439777d92",
+                "8e5f77430efc53ef175804ba6618527e3af0448a0dcabf04d3cc72659d1a6fce"
+            ]
+        }
+    },
+    "installer": {
+        "script": [
+            "$python = Join-Path (currentdir 'python' $global) 'python.exe'",
+            "& $python -m pip --isolated install --disable-pip-version-check --no-cache-dir --only-binary=:all: --target \"$dir\\site\" \"$dir\\ytm_player-$version-py3-none-any.whl\"",
+            "if ($LASTEXITCODE -ne 0) { throw 'Failed to install ytm-player dependencies' }",
+            "@'",
+            "@echo off",
+            "setlocal",
+            "set \"APPDATA=%~dp0data\\Roaming\"",
+            "set \"LOCALAPPDATA=%~dp0data\\Local\"",
+            "set \"TEMP=%~dp0data\\Temp\"",
+            "set \"TMP=%TEMP%\"",
+            "if not exist \"%TEMP%\" mkdir \"%TEMP%\"",
+            "set \"PATH=%~dp0;%PATH%\"",
+            "set \"PYTHONPATH=%~dp0site\"",
+            "\"%~dp0..\\..\\python\\current\\python.exe\" -B -P -S -m ytm_player %*",
+            "'@ | Set-Content -LiteralPath \"$dir\\ytm.cmd\" -Encoding ASCII"
+        ]
+    },
+    "bin": "ytm.cmd",
+    "persist": "data",
+    "notes": "Run 'ytm setup' to authenticate, then 'ytm' to start.",
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/peternaame-boop/ytm-player/releases/download/v$version/ytm_player-$version-py3-none-any.whl",
+                    "https://github.com/mpv-player/mpv/releases/download/v0.42.0/libmpv-v0.42.0-x86_64-w64-mingw32-lgpl.zip"
+                ]
+            }
+        }
+    }
+}
